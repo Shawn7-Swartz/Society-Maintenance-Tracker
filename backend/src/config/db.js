@@ -4,8 +4,11 @@ import { env } from "./env.js";
 
 const { Pool } = pg;
 
+const isLocalDatabase = /localhost|127\.0\.0\.1/.test(env.databaseUrl);
+
 export const pool = new Pool({
-  connectionString: env.databaseUrl || undefined
+  connectionString: env.databaseUrl || undefined,
+  ssl: env.databaseUrl && !isLocalDatabase ? { rejectUnauthorized: false } : false
 });
 
 export async function query(text, params = []) {
