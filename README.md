@@ -2,6 +2,13 @@
 
 A full-stack platform for apartment societies to manage resident maintenance complaints, status history, overdue issues, notices, and email updates.
 
+##Live Deployment
+
+- App: https://society-maintenance-tracker-eta.vercel.app
+- Backend API health check: https://smt-backend-m2jt.onrender.com/api/health
+
+Note: the backend is hosted on Render's free tier, which spins down after inactivity — the first request after a period of no traffic may take 30–60 seconds to respond while it wakes up.
+
 ## Assignment Requirements Covered
 
 - Resident registration and login
